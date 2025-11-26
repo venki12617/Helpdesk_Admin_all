@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pending Tickets | Hostel Helpdesk - Warden</title>
+  <link rel="stylesheet" href="{% static 'css/warden_pending_tickets.css' %}" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Warden</div>
+    <nav>
+      <ul class="nav-links inactive">
+        <li><a href="javascript:void(0)">🏠 Dashboard</a></li>
+        <li><a href="javascript:void(0)">Pending Tickets</a></li>
+        <li><a href="javascript:void(0)">Profile</a></li>
+        <li><a href="javascript:void(0)">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="{% url 'warden_dashboard' %}" class="back-btn">⬅️ Back to Dashboard</a>
+    <h1>🟠 Pending Tickets</h1>
+  </div>
+
+  <!-- Tickets Table -->
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Student</th>
+          <th>Room No</th>
+          <th>Issue</th>
+          <th>Category</th>
+          <th>Date Assigned</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#T005</td>
+          <td>Harsha</td>
+          <td>204</td>
+          <td>Power Cut</td>
+          <td>Electrical</td>
+          <td>2025-11-07</td>
+          <td><span class="status pending">Pending</span></td>
+          <td>
+            <button class="btn start" onclick="startWork(this)">Start Work</button>
+            <button class="btn resolve" onclick="resolveTicket(this)">Resolve</button>
+            <button class="btn delete" onclick="deleteTicket(this)">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>#T006</td>
+          <td>Keerthi</td>
+          <td>305</td>
+          <td>Tap Broken</td>
+          <td>Plumbing</td>
+          <td>2025-11-06</td>
+          <td><span class="status pending">Pending</span></td>
+          <td>
+            <button class="btn start" onclick="startWork(this)">Start Work</button>
+            <button class="btn resolve" onclick="resolveTicket(this)">Resolve</button>
+            <button class="btn delete" onclick="deleteTicket(this)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="{% static 'js/warden_pending_tickets.js' %}"></script>
+</body>
+</html>

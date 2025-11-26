@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assigned Tickets | Hostel Helpdesk</title>
+  <link rel="stylesheet" href="{% static 'css/warden_assigned_tickets.css' %}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk Warden</div>
+    <nav>
+      <ul class="nav-links inactive">
+  <li><a href="javascript:void(0)">🏠 Dashboard</a></li>
+  <li><a href="javascript:void(0)">Assigned Tickets</a></li>
+  <li><a href="javascript:void(0)">Profile</a></li>
+  <li><a href="javascript:void(0)">Logout</a></li>
+</ul>
+    </nav>
+  </header>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="{% url 'warden_dashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+    <h1>Assigned Tickets</h1>
+  </div>
+
+  <!-- Tickets Table -->
+  <div class="container">
+    <table id="ticketTable">
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Student</th>
+          <th>Room No</th>
+          <th>Issue</th>
+          <th>Assigned Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#T001</td>
+          <td>Venkat</td>
+          <td>101</td>
+          <td>Water Leakage</td>
+          <td>2025-11-10</td>
+          <td><span class="status assigned">Assigned</span></td>
+          <td>
+            <button class="btn update" onclick="openModal('#T001')">Update</button>
+            <button class="btn resolve" onclick="resolveTicket(this)">Resolve</button>
+          </td>
+        </tr>
+        <tr>
+          <td>#T002</td>
+          <td>Priya</td>
+          <td>102</td>
+          <td>Fan Not Working</td>
+          <td>2025-11-09</td>
+          <td><span class="status progress">In Progress</span></td>
+          <td>
+            <button class="btn update" onclick="openModal('#T002')">Update</button>
+            <button class="btn resolve" onclick="resolveTicket(this)">Resolve</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div id="updateModal" class="modal">
+    <div class="modal-content">
+      <h2>Update Ticket Status</h2>
+      <p>Ticket ID: <span id="modalTicketId"></span></p>
+      <label for="statusSelect">Select Status:</label>
+      <select id="statusSelect">
+        <option value="Assigned">Assigned</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+
+      <label for="remarks">Remarks:</label>
+      <textarea id="remarks" placeholder="Enter your update..."></textarea>
+
+      <div class="modal-buttons">
+        <button class="btn update" onclick="saveUpdate()">Save</button>
+        <button class="btn cancel" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/warden_assigned_tickets.js' %}"></script>
+</body>
+</html>

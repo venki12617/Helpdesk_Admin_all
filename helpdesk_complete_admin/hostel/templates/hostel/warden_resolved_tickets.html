@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resolved Tickets | Hostel Helpdesk - Warden</title>
+  <link rel="stylesheet" href="{% static 'css/warden_resolved_tickets.css' %}" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏛️ Hostel Helpdesk - Warden</div>
+    <nav>
+      <ul class="nav-links inactive">
+        <li><a href="javascript:void(0)">🏠 Dashboard</a></li>
+        <li><a href="javascript:void(0)">Tickets</a></li>
+        <li><a href="javascript:void(0)">Profile</a></li>
+        <li><a href="javascript:void(0)">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="{% url 'warden_dashboard' %}" class="back-btn">⬅️ Back to Dashboard</a>
+    <h1>✅ Resolved Tickets</h1>
+  </div>
+
+  <!-- Tickets Table -->
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Student</th>
+          <th>Room No</th>
+          <th>Issue</th>
+          <th>Category</th>
+          <th>Date Assigned</th>
+          <th>Date Resolved</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#T008</td>
+          <td>Venkat</td>
+          <td>102</td>
+          <td>Water Leakage</td>
+          <td>Plumbing</td>
+          <td>2025-11-05</td>
+          <td>2025-11-07</td>
+          <td><span class="status resolved">Resolved</span></td>
+          <td><button class="btn delete" onclick="deleteTicket(this)">🗑️ Delete</button></td>
+        </tr>
+        <tr>
+          <td>#T009</td>
+          <td>Kiran</td>
+          <td>207</td>
+          <td>Light Not Working</td>
+          <td>Electrical</td>
+          <td>2025-11-04</td>
+          <td>2025-11-06</td>
+          <td><span class="status resolved">Resolved</span></td>
+          <td><button class="btn delete" onclick="deleteTicket(this)">🗑️ Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="{% static 'js/warden_resolved_tickets.js' %}"></script>
+</body>
+</html>
